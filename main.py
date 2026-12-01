@@ -13,6 +13,10 @@ from pathlib import Path
 def main() -> None:
     here = Path(__file__).resolve().parent
     placard = (here / "placard.txt").read_bytes()
+    text = placard.decode("utf-8")
+    # Gate from the brief: one text, 1-280 characters, not only whitespace.
+    if not 1 <= len(text) <= 280 or not text.strip():
+        raise ValueError(f"placard must be 1-280 non-blank characters, got {len(text)}")
     out_dir = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
     out_dir.mkdir(parents=True, exist_ok=True)
     (out_dir / "entry.txt").write_bytes(placard)
